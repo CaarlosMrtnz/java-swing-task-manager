@@ -1,8 +1,6 @@
 package com.caarlosmrtnz.taskmanager;
 
-import com.fasterxml.jackson.core.exc.StreamReadException;
 import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.DatabindException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 
@@ -13,18 +11,28 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Gestor de Persistencia usando la librería JACKSON.
- * Se encarga de convertir (Serializar) objetos Java a JSON y viceversa.
+ * Gestor de persistencia de datos utilizando la librería Jackson.
+ * Se encarga de la serialización y deserialización de la lista de tareas a JSON.
+ *
+ * @author CaarlosMrtnz
+ * @version 1.0.0
  */
 public class TaskDataManager {
 
+    // Referencia al archivo físico en disco.
     private final File archivo;
 
-    // El objeto principal de Jackson
-    // Configurado para que el JSON salga con saltos de línea y sangría
+    /*
+     * Instancia única y estática de ObjectMapper para optimizar recursos.
+     * Configurado para que el JSON salga con saltos de línea y sangría
+     */
     private static final ObjectMapper MAPPER = new ObjectMapper()
             .enable(SerializationFeature.INDENT_OUTPUT);
 
+    /*
+     * Constructor del gestor de datos.
+     * @param nombreArchivo Ruta o nombre del archivo JSON (ej: "tareas.json").
+     */
     public TaskDataManager(String archivo) {
         this.archivo = new File(archivo);
     }
@@ -32,6 +40,8 @@ public class TaskDataManager {
     /**
      * Convierte los datos de la tabla visual a una lista de objetos Task
      * y la guarda en el archivo JSON.
+     *
+     * @param modelo El modelo de la tabla que contiene los datos actuales.
      */
     public void guardarDatos(TaskTableModel modelo) {
 
@@ -61,7 +71,10 @@ public class TaskDataManager {
     }
 
     /**
-     * Lee el archivo JSON, lo convierte a Lista<Task> y rellena la tabla.
+     * Carga los datos del archivo JSON y rellena el modelo de la tabla.
+     * Utiliza {@link TypeReference} para deserializar la lista genérica.
+     *
+     * @param modelo El modelo de la tabla donde se insertarán los datos.
      */
     public void cargarDatos(TaskTableModel modelo) {
         if (!archivo.exists()) return;
@@ -83,7 +96,10 @@ public class TaskDataManager {
     }
 
     /**
-     * Reordena los IDs (1, 2, 3...) después de borrar una fila.
+     * Recalcula los IDs de las tareas para mantener una secuencia lógica (1, 2, 3...)
+     * después de eliminar una fila intermedia.
+     *
+     * @param modelo El modelo de la tabla a actualizar.
      */
     public void actualizarIds(TaskTableModel modelo) {
         for (int i = 0; i < modelo.getRowCount(); i++) {

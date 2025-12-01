@@ -6,12 +6,22 @@ import java.awt.*;
 /**
  * Ventana Principal.
  * Une la vista (Swing) con el modelo (TaskTableModel) y los datos (TaskDataManager).
+ *
+ * @author CaarlosMrtnz
+ * @version 1.0.0
  */
 public class TaskFrame extends JFrame {
 
     private final TaskTableModel modelo;
     private final TaskDataManager dataManager;
 
+    /**
+     * Constructor principal.
+     * Configura la ventana, inicializa dependencias y carga los datos.
+     *
+     * @author CaarlosMrtnz
+     * @version 1.0.0
+     */
     public TaskFrame() {
         super("Gestor de tareas");
         setSize(400, 300);
@@ -19,12 +29,12 @@ public class TaskFrame extends JFrame {
         setLayout(new BorderLayout(10, 10));
         getContentPane().setBackground(new Color(200, 200, 255));
 
-        // 1. Inicio de la lógia
+        // Inicialización de dependencias
         modelo = new TaskTableModel();
         // Instanciamos el manager apuntando al archivo .json
         dataManager = new TaskDataManager("tareas.json");
 
-        // 2. Configuramos la tabla
+        // Configuramos la tabla
         JTable table = new JTable(modelo);
         table.setDefaultRenderer(Object.class, new TaskRenderer());
 
@@ -39,7 +49,7 @@ public class TaskFrame extends JFrame {
         JScrollPane scroll = new JScrollPane(table);
         add(scroll, BorderLayout.CENTER);
 
-        // 3. Agregamos el panel superior
+        // Agregamos el panel superior
         JTextField campo = new JTextField();
         JButton botonAdd = new JButton("Agregar tarea");
         botonAdd.setBackground(new Color(100, 100, 150));
@@ -51,7 +61,7 @@ public class TaskFrame extends JFrame {
         panelSuperior.add(botonAdd, BorderLayout.EAST);
         add(panelSuperior, BorderLayout.NORTH);
 
-        // 4. Agregamos el panel inferior
+        // Agregamos el panel inferior
         JPanel panelBotones = new JPanel(new FlowLayout());
 
         JButton editar = new JButton("Editar");
@@ -60,10 +70,10 @@ public class TaskFrame extends JFrame {
         panelBotones.add(eliminar);
         add(panelBotones, BorderLayout.SOUTH);
 
-        // 5. Carga inicial
+        // Carga inicial
         dataManager.cargarDatos(modelo); // Se lee el JSON y con ello se pinta la tabla
 
-        // 6. Eventos
+        // Eventos
 
         // Botón de agregar
         botonAdd.addActionListener(e -> {

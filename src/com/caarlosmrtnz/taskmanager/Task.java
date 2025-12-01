@@ -1,9 +1,12 @@
 package com.caarlosmrtnz.taskmanager;
 
 /**
- * Clase que representa una tarea.
+ * Clase que representa una entidad de Tarea.
  * Jackson usará esta clase para mapear el JSON:
  * { "id": 1, "description": "Hola", "completed": false }
+ *
+ * @author caarlosmrtnz
+ * @version 1.0.0
  */
 public class Task {
 
@@ -11,10 +14,16 @@ public class Task {
     private String description;
     private boolean completed;
 
-    // Constructor vacío para Jackson
+    // Constructor vacío requerido por Jackson Databind.
     public Task() {}
 
-    // Constructor
+    /*
+     * Constructor completo para crear nuevas tareas desde la aplicación.
+     *
+     * @param id Identificador numérico de la tarea.
+     * @param description Texto descriptivo de la tarea.
+     * @param completed Estado inicial de la tarea.
+     */
     public Task (int id, String description, boolean completed) {
         this.id = id;
         this.description = description;
